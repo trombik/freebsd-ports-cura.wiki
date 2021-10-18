@@ -14,11 +14,7 @@ Sort `pkg-plist`.
 
 ## A typical workflow
 
-FreeBSD bugzilla requires a patch when updating ports. For that purpose, use `ports` branch. This branch should be synced with the latest ports. After updating `ports` branch, commit the changes and push the branch. When submitting a PR, use:
-
-```console
-git diff ports..main
-```
+FreeBSD bugzilla requires a patch when updating ports. For that purpose, use `ports` branch. This branch should be synced with the latest ports. After updating `ports` branch, commit the changes and push the branch. 
 
 Create a new branch from `ports`.
 
@@ -48,3 +44,9 @@ poudriere bulk -j 14amd64 -z default -p default -C -t cad/cura-engine cad/cura c
 Note that you need to list all the origins in this repository in the `poudriere bulk` above.
 
 Install the new packages with `pkg(8)` from the package repository created by `poudriere bulk`.
+
+When submitting a PR, use:
+
+```console
+git diff ports..main
+```
