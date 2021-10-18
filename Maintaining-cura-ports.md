@@ -41,6 +41,10 @@ poudriere bulk -j 14amd64 -z default -p default -C -t cad/cura-engine cad/cura c
 
 `-t` flag must be used to test the ports. the log must not include errors, and should not include warnings.
 
+```console
+grep -E '^(Warning|Error):' /usr/local/poudriere/data/logs/bulk/14amd64-default-default/latest/logs/*.log
+```
+
 Note that you need to list all the origins in this repository in the `poudriere bulk` above.
 
 Install the new packages with `pkg(8)` from the package repository created by `poudriere bulk`.
