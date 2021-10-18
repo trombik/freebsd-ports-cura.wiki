@@ -14,7 +14,11 @@ Sort `pkg-plist`.
 
 ## A typical workflow
 
-FreeBSD bugzilla requires a patch when updating ports. For that purpose, use `ports` branch. This branch should be synced with the latest ports. After updating `ports` branch, commit the changes and push the branch.
+FreeBSD bugzilla requires a patch when updating ports. For that purpose, use `ports` branch. This branch should be synced with the latest ports. After updating `ports` branch, commit the changes and push the branch. When submitting a PR, use:
+
+```console
+git diff ports..main
+```
 
 Create a new branch from `ports`.
 
