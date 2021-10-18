@@ -8,7 +8,9 @@ Some packages from Ultimaker are forked from upstream. Such packages must be suf
 
 * `devel/libnest2d-ultimaker`
 
-Always use `poudriere` to test the ports.
+Always use `poudriere` to test the ports with reasonably recent official ports tree. Use `-t` flag with `poudriere` to enable `stage-qa` target. If possible, build with all FreeBSD releases. Testing with `CURRENT` and `STABLE` is a plus.
+
+Sort `pkg-plist`.
 
 ## A typical workflow
 
@@ -34,9 +36,11 @@ Merge the updated partial ports tree into the latest ports tree (use `ports-mgmt
 Run `poudriere bulk` with the merged ports tree. An example:
 
 ```console
-poudriere bulk -j 14amd64 -z default -p default -C -t cad/cura
+poudriere bulk -j 14amd64 -z default -p default -C -t cad/cura-engine cad/cura cad/fdm_materials cad/uranium devel/libnest2d-ultimaker devel/libsavitar devel/py-pynest2d net/libarcus net/libcharon
 ```
 
 `-t` flag must be used to test the ports. the log must not include errors, and should not include warnings.
+
+Note that you need to list all the origins in this repository in the `poudriere bulk` above.
 
 Install the new packages with `pkg(8)` from the package repository created by `poudriere bulk`.
